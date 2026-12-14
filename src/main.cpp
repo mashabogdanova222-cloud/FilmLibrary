@@ -1,6 +1,9 @@
 
 #include <iostream>
 #include <vector>
+#include <fstream>
+#include <algorithm>
+#include <utility>
 
 #include "film.h"
 #include "Money.h"
@@ -45,6 +48,73 @@ int main()
         std::cout << "------------------------\n";
     }
 
+    // Збереження каталогу у файл
+    {
+        std::ofstream outFile("catalog.txt");
+
+        if (!outFile)
+        {
+            std::cerr << "Помилка відкриття файлу для запису\n";
+            return 1;
+        }
+
+        for (const auto &film : films)
+        {
+            outFile << film << '\n';
+        }
+
+        if (!outFile)
+        {
+            std::cerr << "Помилка збереження каталогу\n";
+            return 1;
+        }
+    }
+
+    std::cout << "\nКаталог збережено у catalog.txt\n";
+
+    // Завантаження каталогу з файлу
+    std::vector<Film> restoredFilms;
+
+    {
+        std::ifstream inFile("catalog.txt");
+
+        if (!inFile)
+        {
+            std::cerr << "Помилка відкриття файлу для читання\n";
+            return 1;
+        }
+
+        Film film;
+
+        while (inFile >> film)
+        {
+            restoredFilms.push_back(std::move(film));
+        }
+
+        if (!inFile.eof())
+        {
+            std::cerr << "Помилка читання каталогу\n";
+            return 1;
+        }
+    }
+
+    // Перевірка відновленого каталогу
+    bool catalogsEqual =
+        films.size() == restoredFilms.size() &&
+        std::equal(
+            films.begin(),
+            films.end(),
+            restoredFilms.begin());
+
+    if (catalogsEqual)
+    {
+        std::cout << "Каталог відновлено без втрат\n";
+    }
+    else
+    {
+        std::cout << "Помилка: каталоги відрізняються\n";
+    }
+
     // Демонстрація арифметичних операторів Money
     Money firstAmount(125, 50);
     Money secondAmount(89, 75);
@@ -54,32 +124,20 @@ int main()
     printMoney("First amount: ", firstAmount);
     printMoney("Second amount: ", secondAmount);
 
-    // Бінарне додавання
     printMoney("a + b = ", firstAmount + secondAmount);
-
-    // Бінарне віднімання
     printMoney("a - b = ", firstAmount - secondAmount);
-
-    // Множення з множником справа
     printMoney("a * 3 = ", firstAmount * 3);
-
-    // Множення з множником зліва
     printMoney("3 * a = ", 3 * firstAmount);
-
-    // Унарний мінус
     printMoney("-a = ", -firstAmount);
 
-    // Складене додавання
     Money sum = firstAmount;
     sum += secondAmount;
     printMoney("a += b: ", sum);
 
-    // Складене віднімання
     Money difference = firstAmount;
     difference -= secondAmount;
     printMoney("a -= b: ", difference);
 
-    // Складене множення
     Money product = firstAmount;
     product *= 3;
     printMoney("a *= 3: ", product);

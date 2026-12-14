@@ -1,6 +1,10 @@
 
 #include "film.h"
+
 #include <iostream>
+#include <iomanip>
+#include <istream>
+#include <ostream>
 #include <limits>
 #include <stdexcept>
 #include <utility>
@@ -11,6 +15,7 @@ namespace
     int filmCount = 0;
 }
 
+// Конструктор за замовчуванням
 Film::Film()
     : title_("Без назви"),
       director_("Невідомий режисер"),
@@ -20,15 +25,18 @@ Film::Film()
       durationMinutes_(1)
 {
     ++filmCount;
+
     std::clog << "Конструктор Film: " << title_
               << ", об'єктів: " << filmCount << '\n';
 }
 
+// Конструктор з назвою
 Film::Film(std::string title)
     : Film(std::move(title), "Невідомий режисер", 1888, 1)
 {
 }
 
+// Основний конструктор
 Film::Film(std::string title, std::string director,
            int releaseYear, int durationMinutes)
     : title_(std::move(title)),
@@ -44,10 +52,12 @@ Film::Film(std::string title, std::string director,
     }
 
     ++filmCount;
+
     std::clog << "Конструктор Film: " << title_
               << ", об'єктів: " << filmCount << '\n';
 }
 
+// Конструктор копіювання
 Film::Film(const Film &other)
     : title_(other.title_),
       director_(other.director_),
@@ -59,10 +69,12 @@ Film::Film(const Film &other)
       availableLicenses_(other.availableLicenses_)
 {
     ++filmCount;
+
     std::clog << "Копіювання Film: " << title_
               << ", об'єктів: " << filmCount << '\n';
 }
 
+// Конструктор переміщення
 Film::Film(Film &&other) noexcept
     : title_(std::move(other.title_)),
       director_(std::move(other.director_)),
@@ -74,17 +86,57 @@ Film::Film(Film &&other) noexcept
       availableLicenses_(other.availableLicenses_)
 {
     ++filmCount;
+
     std::clog << "Переміщення Film: " << title_
               << ", об'єктів: " << filmCount << '\n';
 }
 
+// Оператор копіювального присвоєння
+Film &Film::operator=(const Film &other)
+{
+    if (this != &other)
+    {
+        title_ = other.title_;
+        director_ = other.director_;
+        initialTitle_ = other.initialTitle_;
+        actors_ = other.actors_;
+        releaseYear_ = other.releaseYear_;
+        durationMinutes_ = other.durationMinutes_;
+        totalLicenses_ = other.totalLicenses_;
+        availableLicenses_ = other.availableLicenses_;
+    }
+
+    return *this;
+}
+
+// Оператор переміщувального присвоєння
+Film &Film::operator=(Film &&other)
+{
+    if (this != &other)
+    {
+        title_ = std::move(other.title_);
+        director_ = std::move(other.director_);
+        initialTitle_ = other.initialTitle_;
+        actors_ = std::move(other.actors_);
+        releaseYear_ = other.releaseYear_;
+        durationMinutes_ = other.durationMinutes_;
+        totalLicenses_ = other.totalLicenses_;
+        availableLicenses_ = other.availableLicenses_;
+    }
+
+    return *this;
+}
+
+// Деструктор
 Film::~Film()
 {
     --filmCount;
+
     std::clog << "Деструктор Film: " << title_
               << ", об'єктів: " << filmCount << '\n';
 }
 
+// Методи отримання даних
 const std::string &Film::getTitle() const { return title_; }
 const std::string &Film::getDirector() const { return director_; }
 int Film::getReleaseYear() const { return releaseYear_; }
@@ -92,6 +144,7 @@ int Film::getDurationMinutes() const { return durationMinutes_; }
 int Film::getTotalLicenses() const { return totalLicenses_; }
 int Film::getAvailableLicenses() const { return availableLicenses_; }
 
+// Робота з акторами
 void Film::addActor(std::string actor)
 {
     actors_.add(std::move(actor));
@@ -102,6 +155,7 @@ const TagList &Film::getActors() const noexcept
     return actors_;
 }
 
+// Додаткові методи
 double Film::getDurationHours() const
 {
     return static_cast<double>(durationMinutes_) / 60.0;
@@ -122,6 +176,7 @@ bool Film::isValid() const
     return checkInvariant();
 }
 
+// Методи зміни даних
 bool Film::setTitle(const std::string &title)
 {
     if (!isValidTitle(title))
@@ -158,6 +213,7 @@ bool Film::setDurationMinutes(int minutes)
     return checkInvariant();
 }
 
+// Операції з ліцензіями
 bool Film::lendLicense()
 {
     if (availableLicenses_ <= 0)
@@ -186,9 +242,11 @@ bool Film::addLicenses(int count)
 
     totalLicenses_ += count;
     availableLicenses_ += count;
+
     return checkInvariant();
 }
 
+// Перевірка коректності даних
 bool Film::isValidYear(int year)
 {
     return year >= 1888 && year <= 2026;
@@ -211,14 +269,13 @@ bool Film::checkInvariant() const
            availableLicenses_ <= totalLicenses_;
 }
 
-// Рівність фільмів за незмінними ідентифікаційними даними
+// Оператори порівняння Film
 bool operator==(const Film &left, const Film &right)
 {
     return std::tie(left.initialTitle_, left.director_, left.releaseYear_) ==
            std::tie(right.initialTitle_, right.director_, right.releaseYear_);
 }
 
-// Лексикографічне порівняння фільмів
 bool operator<(const Film &left, const Film &right)
 {
     return std::tie(left.initialTitle_, left.director_, left.releaseYear_) <
@@ -243,4 +300,47 @@ bool operator<=(const Film &left, const Film &right)
 bool operator>=(const Film &left, const Film &right)
 {
     return !(left < right);
+}
+
+// Оператор потокового виведення
+std::ostream &operator<<(std::ostream &os, const Film &film)
+{
+    const auto savedFlags = os.flags();
+
+    os << std::quoted(film.getTitle()) << ' '
+       << std::quoted(film.getDirector()) << ' '
+       << film.getReleaseYear() << ' '
+       << film.getDurationMinutes();
+
+    os.flags(savedFlags);
+
+    return os;
+}
+
+// Оператор потокового введення
+std::istream &operator>>(std::istream &is, Film &film)
+{
+    std::string title;
+    std::string director;
+    int year;
+    int duration;
+
+    if (!(is >> std::quoted(title) >> std::quoted(director) >> year >> duration))
+    {
+        return is;
+    }
+
+    if (!Film::isValidTitle(title) ||
+        director.empty() ||
+        !Film::isValidYear(year) ||
+        duration <= 0)
+    {
+        is.setstate(std::ios::failbit);
+        return is;
+    }
+
+    Film temp(title, director, year, duration);
+    film = std::move(temp);
+
+    return is;
 }

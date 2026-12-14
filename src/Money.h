@@ -1,6 +1,8 @@
 
 #pragma once
 
+#include <iosfwd>
+
 class Money
 {
 public:
@@ -31,3 +33,6 @@ bool operator<(const Money &left, const Money &right);
 bool operator>(const Money &left, const Money &right);
 bool operator<=(const Money &left, const Money &right);
 bool operator>=(const Money &left, const Money &right);
+
+std::ostream &operator<<(std::ostream &os, const Money &money);
+std::istream &operator>>(std::istream &is, Money &money);

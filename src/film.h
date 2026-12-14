@@ -2,6 +2,7 @@
 #pragma once
 
 #include <string>
+#include <iosfwd>
 #include "tag_list.h"
 
 class Film
@@ -15,6 +16,8 @@ public:
     Film(const Film &other);
     Film(Film &&other) noexcept;
     ~Film();
+    Film &operator=(const Film &other);
+    Film &operator=(Film &&other);
 
     const std::string &getTitle() const;
     const std::string &getDirector() const;
@@ -41,14 +44,13 @@ public:
     void addActor(std::string actor);
     const TagList &getActors() const noexcept;
 
-    // Оператори порівняння
     friend bool operator==(const Film &left, const Film &right);
     friend bool operator<(const Film &left, const Film &right);
 
 private:
     std::string title_;
     std::string director_;
-    const std::string initialTitle_;
+    std::string initialTitle_;
     TagList actors_;
     int releaseYear_ = 1888;
     int durationMinutes_ = 1;
@@ -62,3 +64,6 @@ bool operator!=(const Film &left, const Film &right);
 bool operator>(const Film &left, const Film &right);
 bool operator<=(const Film &left, const Film &right);
 bool operator>=(const Film &left, const Film &right);
+
+std::ostream &operator<<(std::ostream &os, const Film &film);
+std::istream &operator>>(std::istream &is, Film &film);
