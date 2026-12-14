@@ -65,6 +65,7 @@ add_executable(FilmTests
     src/viewer.cpp
     src/tag_list.cpp
     src/Money.cpp
+    tests/test_hierarchy.cpp
 )
 
 target_link_libraries(FilmTests PRIVATE doctest::doctest)
