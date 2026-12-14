@@ -1,6 +1,10 @@
+
 #include <iostream>
 #include <vector>
+
 #include "film.h"
+#include "Money.h"
+
 int main()
 {
     std::vector<Film> films;
@@ -33,6 +37,20 @@ int main()
 
         std::cout << "------------------------\n";
     }
+
+    // Демонстрація роботи типу Money
+    Money firstAmount(125, 50);
+    Money secondAmount(89, 75);
+
+    std::cout << "\nMoney demonstration:\n";
+
+    std::cout << "First amount: "
+              << firstAmount.getHryvnias() << " UAH "
+              << firstAmount.getKopecks() << " kop.\n";
+
+    std::cout << "Second amount: "
+              << secondAmount.getHryvnias() << " UAH "
+              << secondAmount.getKopecks() << " kop.\n";
 
     return 0;
 }

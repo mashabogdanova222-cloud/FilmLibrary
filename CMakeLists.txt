@@ -21,6 +21,7 @@ add_executable(FilmLibrary
     src/film.cpp
     src/viewer.cpp
     src/tag_list.cpp
+    src/Money.cpp
 )
 target_include_directories(FilmLibrary PRIVATE src)
 
@@ -51,6 +52,7 @@ add_executable(FilmTests
     src/film.cpp
     src/viewer.cpp
     src/tag_list.cpp
+    src/Money.cpp
 )
 
 target_link_libraries(FilmTests PRIVATE doctest::doctest)
