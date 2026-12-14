@@ -1,3 +1,4 @@
+
 #include "film.h"
 #include <iostream>
 #include <limits>
@@ -10,10 +11,21 @@ namespace
 }
 
 Film::Film()
-    : Film("Без назви", "Невідомий режисер", 1888, 1) {}
+    : title_("Без назви"),
+      director_("Невідомий режисер"),
+      initialTitle_(title_),
+      releaseYear_(1888),
+      durationMinutes_(1)
+{
+    ++filmCount;
+    std::clog << "Конструктор Film: " << title_
+              << ", об'єктів: " << filmCount << '\n';
+}
 
 Film::Film(std::string title)
-    : Film(std::move(title), "Невідомий режисер", 1888, 1) {}
+    : Film(std::move(title), "Невідомий режисер", 1888, 1)
+{
+}
 
 Film::Film(std::string title, std::string director,
            int releaseYear, int durationMinutes)
@@ -99,6 +111,7 @@ bool Film::setTitle(const std::string &title)
 {
     if (!isValidTitle(title))
         return false;
+
     title_ = title;
     return checkInvariant();
 }
@@ -107,6 +120,7 @@ bool Film::setDirector(const std::string &director)
 {
     if (director.empty())
         return false;
+
     director_ = director;
     return checkInvariant();
 }
@@ -115,6 +129,7 @@ bool Film::setReleaseYear(int year)
 {
     if (!isValidYear(year))
         return false;
+
     releaseYear_ = year;
     return checkInvariant();
 }
@@ -123,6 +138,7 @@ bool Film::setDurationMinutes(int minutes)
 {
     if (minutes <= 0)
         return false;
+
     durationMinutes_ = minutes;
     return checkInvariant();
 }
@@ -131,6 +147,7 @@ bool Film::lendLicense()
 {
     if (availableLicenses_ <= 0)
         return false;
+
     --availableLicenses_;
     return checkInvariant();
 }
@@ -139,6 +156,7 @@ bool Film::returnLicense()
 {
     if (availableLicenses_ >= totalLicenses_)
         return false;
+
     ++availableLicenses_;
     return checkInvariant();
 }

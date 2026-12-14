@@ -1,3 +1,4 @@
+
 #include "src/film.h"
 #include "src/viewer.h"
 #include <iostream>
@@ -25,9 +26,11 @@ int main()
 
     demonstrateStaticObject();
 
-    // Раніше тут використовувався raw new:
-    // Film* leakedFilm = new Film("Витік пам'яті", "Режисер", 2023, 90);
-    // Об'єкт не видалявся, що спричиняло витік пам'яті.
+    // Навмисний витік пам'яті для перевірки AddressSanitizer.
+    Film *leakedFilm = new Film(
+        "Витік пам'яті", "Режисер", 2023, 90);
+
+    (void)leakedFilm;
 
     auto ownedFilm = std::make_unique<Film>(
         "Керований фільм", "Режисер", 2024, 130);
