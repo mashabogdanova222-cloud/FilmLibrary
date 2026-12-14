@@ -26,12 +26,7 @@ int main()
 
     demonstrateStaticObject();
 
-    // Навмисний витік пам'яті для перевірки AddressSanitizer.
-    Film *leakedFilm = new Film(
-        "Витік пам'яті", "Режисер", 2023, 90);
-
-    (void)leakedFilm;
-
+    // Керування пам'яттю за допомогою std::make_unique.
     auto ownedFilm = std::make_unique<Film>(
         "Керований фільм", "Режисер", 2024, 130);
 
