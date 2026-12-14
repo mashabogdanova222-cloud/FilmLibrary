@@ -4,6 +4,7 @@
 #include <doctest/doctest.h>
 #include "film.h"
 #include <limits>
+#include <stdexcept>
 
 // 1. Перевірка початкових даних
 TEST_CASE("Film initial data")
@@ -103,4 +104,36 @@ TEST_CASE("Reject license overflow")
     CHECK_FALSE(film.addLicenses(std::numeric_limits<int>::max()));
     CHECK(film.getTotalLicenses() == 0);
     CHECK(film.getAvailableLicenses() == 0);
+}
+
+TEST_CASE("Film default constructor")
+{
+    Film film;
+    CHECK(film.isValid());
+}
+
+TEST_CASE("Film shortened constructor")
+{
+    Film film("Interstellar");
+    CHECK(film.getTitle() == "Interstellar");
+    CHECK(film.isValid());
+}
+
+TEST_CASE("Film rejects invalid constructor arguments")
+{
+    CHECK_THROWS_AS(
+        Film("", "Director", 2014, 169),
+        std::invalid_argument);
+
+    CHECK_THROWS_AS(
+        Film("Film", "", 2014, 169),
+        std::invalid_argument);
+
+    CHECK_THROWS_AS(
+        Film("Film", "Director", 1800, 169),
+        std::invalid_argument);
+
+    CHECK_THROWS_AS(
+        Film("Film", "Director", 2014, 0),
+        std::invalid_argument);
 }

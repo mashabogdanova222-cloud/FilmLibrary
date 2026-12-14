@@ -1,16 +1,34 @@
+
 cmake_minimum_required(VERSION 3.20)
 
 project(FilmLibrary)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+option(ENABLE_SANITIZERS "Build with ASan and UBSan" OFF)
 
 add_compile_options(-Wall -Wextra -Wpedantic)
+
+if(ENABLE_SANITIZERS)
+    add_compile_options(-fsanitize=address,undefined -g)
+    add_link_options(-fsanitize=address,undefined)
+endif()
 
 add_executable(FilmLibrary
     src/main.cpp
     src/film.cpp
+    src/viewer.cpp
 )
+target_include_directories(FilmLibrary PRIVATE src)
+
+add_executable(LifetimeDemo
+    lifetime_demo.cpp
+    src/film.cpp
+    src/viewer.cpp
+)
+target_include_directories(LifetimeDemo PRIVATE src)
 
 include(FetchContent)
 set(CMAKE_POLICY_VERSION_MINIMUM 3.10)
@@ -27,7 +45,9 @@ enable_testing()
 
 add_executable(FilmTests
     tests/film_test.cpp
-    src/Film.cpp
+    tests/viewer_test.cpp
+    src/film.cpp
+    src/viewer.cpp
 )
 
 target_link_libraries(FilmTests PRIVATE doctest::doctest)
