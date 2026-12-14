@@ -23,6 +23,7 @@ add_executable(FilmLibrary
     src/tag_list.cpp
     src/Money.cpp
 )
+
 target_include_directories(FilmLibrary PRIVATE src)
 
 add_executable(LifetimeDemo
@@ -31,6 +32,7 @@ add_executable(LifetimeDemo
     src/viewer.cpp
     src/tag_list.cpp
 )
+
 target_include_directories(LifetimeDemo PRIVATE src)
 
 include(FetchContent)
@@ -49,6 +51,7 @@ enable_testing()
 add_executable(FilmTests
     tests/film_test.cpp
     tests/viewer_test.cpp
+    tests/test_operators.cpp
     src/film.cpp
     src/viewer.cpp
     src/tag_list.cpp

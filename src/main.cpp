@@ -5,6 +5,13 @@
 #include "film.h"
 #include "Money.h"
 
+void printMoney(const char *label, const Money &money)
+{
+    std::cout << label
+              << money.getHryvnias() << " UAH "
+              << money.getKopecks() << " kop.\n";
+}
+
 int main()
 {
     std::vector<Film> films;
@@ -38,19 +45,44 @@ int main()
         std::cout << "------------------------\n";
     }
 
-    // Демонстрація роботи типу Money
+    // Демонстрація арифметичних операторів Money
     Money firstAmount(125, 50);
     Money secondAmount(89, 75);
 
-    std::cout << "\nMoney demonstration:\n";
+    std::cout << "\nMoney arithmetic demonstration:\n";
 
-    std::cout << "First amount: "
-              << firstAmount.getHryvnias() << " UAH "
-              << firstAmount.getKopecks() << " kop.\n";
+    printMoney("First amount: ", firstAmount);
+    printMoney("Second amount: ", secondAmount);
 
-    std::cout << "Second amount: "
-              << secondAmount.getHryvnias() << " UAH "
-              << secondAmount.getKopecks() << " kop.\n";
+    // Бінарне додавання
+    printMoney("a + b = ", firstAmount + secondAmount);
+
+    // Бінарне віднімання
+    printMoney("a - b = ", firstAmount - secondAmount);
+
+    // Множення з множником справа
+    printMoney("a * 3 = ", firstAmount * 3);
+
+    // Множення з множником зліва
+    printMoney("3 * a = ", 3 * firstAmount);
+
+    // Унарний мінус
+    printMoney("-a = ", -firstAmount);
+
+    // Складене додавання
+    Money sum = firstAmount;
+    sum += secondAmount;
+    printMoney("a += b: ", sum);
+
+    // Складене віднімання
+    Money difference = firstAmount;
+    difference -= secondAmount;
+    printMoney("a -= b: ", difference);
+
+    // Складене множення
+    Money product = firstAmount;
+    product *= 3;
+    printMoney("a *= 3: ", product);
 
     return 0;
 }
