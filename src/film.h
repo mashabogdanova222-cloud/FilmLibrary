@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include "tag_list.h"
 
 class Film
 {
@@ -35,11 +36,14 @@ public:
 
     static bool isValidYear(int year);
     static bool isValidTitle(const std::string &title);
+    void addActor(std::string actor);
+    const TagList &getActors() const noexcept;
 
 private:
     std::string title_;
     std::string director_;
     const std::string initialTitle_;
+    TagList actors_;
     int releaseYear_ = 1888;
     int durationMinutes_ = 1;
     int totalLicenses_ = 0;

@@ -20,6 +20,7 @@ add_executable(FilmLibrary
     src/main.cpp
     src/film.cpp
     src/viewer.cpp
+    src/tag_list.cpp
 )
 target_include_directories(FilmLibrary PRIVATE src)
 
@@ -27,6 +28,7 @@ add_executable(LifetimeDemo
     lifetime_demo.cpp
     src/film.cpp
     src/viewer.cpp
+    src/tag_list.cpp
 )
 target_include_directories(LifetimeDemo PRIVATE src)
 
@@ -48,6 +50,7 @@ add_executable(FilmTests
     tests/viewer_test.cpp
     src/film.cpp
     src/viewer.cpp
+    src/tag_list.cpp
 )
 
 target_link_libraries(FilmTests PRIVATE doctest::doctest)

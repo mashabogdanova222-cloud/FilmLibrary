@@ -1,0 +1,19 @@
+Start testing: Dec 14 06:08 Финляндия (зима)
+----------------------------------------------------------
+Unable to find executable: C:/Users/Asusu/Desktop/1Р»Р°Р±Р°.С„С–Р»СЊРј, Р±РѕРіРґР°РЅРѕРІР° РјР°СЂС–СЏ 51-271/build-asan/FilmTests.exe
+1/1 Testing: FilmTests
+1/1 Test: FilmTests
+Command: ""
+Directory: C:/Users/Asusu/Desktop/1Р»Р°Р±Р°.С„С–Р»СЊРј, Р±РѕРіРґР°РЅРѕРІР° РјР°СЂС–СЏ 51-271/build-asan
+"FilmTests" start time: 
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"FilmTests" end time: Dec 14 06:08 Финляндия (зима)
+"FilmTests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 14 06:08 Финляндия (зима)

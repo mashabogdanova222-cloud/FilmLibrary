@@ -1,11 +1,11 @@
 
-name: Lab 3 - Build and Tests
+name: Lab 4 - Build and Tests with Sanitizers
 
 on:
   push:
-    branches: [lab03]
+    branches: [lab04]
   pull_request:
-    branches: [lab03]
+    branches: [lab04]
 
 jobs:
   build-and-test:

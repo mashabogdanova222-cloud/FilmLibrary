@@ -1,5 +1,6 @@
 
 #include "film.h"
+
 #include <iostream>
 #include <limits>
 #include <stdexcept>
@@ -14,6 +15,7 @@ Film::Film()
     : title_("Без назви"),
       director_("Невідомий режисер"),
       initialTitle_(title_),
+      actors_(),
       releaseYear_(1888),
       durationMinutes_(1)
 {
@@ -32,6 +34,7 @@ Film::Film(std::string title, std::string director,
     : title_(std::move(title)),
       director_(std::move(director)),
       initialTitle_(title_),
+      actors_(),
       releaseYear_(releaseYear),
       durationMinutes_(durationMinutes)
 {
@@ -49,6 +52,7 @@ Film::Film(const Film &other)
     : title_(other.title_),
       director_(other.director_),
       initialTitle_(other.initialTitle_),
+      actors_(other.actors_),
       releaseYear_(other.releaseYear_),
       durationMinutes_(other.durationMinutes_),
       totalLicenses_(other.totalLicenses_),
@@ -63,6 +67,7 @@ Film::Film(Film &&other) noexcept
     : title_(std::move(other.title_)),
       director_(std::move(other.director_)),
       initialTitle_(other.initialTitle_),
+      actors_(std::move(other.actors_)),
       releaseYear_(other.releaseYear_),
       durationMinutes_(other.durationMinutes_),
       totalLicenses_(other.totalLicenses_),
@@ -86,6 +91,16 @@ int Film::getReleaseYear() const { return releaseYear_; }
 int Film::getDurationMinutes() const { return durationMinutes_; }
 int Film::getTotalLicenses() const { return totalLicenses_; }
 int Film::getAvailableLicenses() const { return availableLicenses_; }
+
+void Film::addActor(std::string actor)
+{
+    actors_.add(std::move(actor));
+}
+
+const TagList &Film::getActors() const noexcept
+{
+    return actors_;
+}
 
 double Film::getDurationHours() const
 {
