@@ -1,10 +1,10 @@
 
 #include "film.h"
-
 #include <iostream>
 #include <limits>
 #include <stdexcept>
 #include <utility>
+#include <tuple>
 
 namespace
 {
@@ -209,4 +209,38 @@ bool Film::checkInvariant() const
            totalLicenses_ >= 0 &&
            availableLicenses_ >= 0 &&
            availableLicenses_ <= totalLicenses_;
+}
+
+// Рівність фільмів за незмінними ідентифікаційними даними
+bool operator==(const Film &left, const Film &right)
+{
+    return std::tie(left.initialTitle_, left.director_, left.releaseYear_) ==
+           std::tie(right.initialTitle_, right.director_, right.releaseYear_);
+}
+
+// Лексикографічне порівняння фільмів
+bool operator<(const Film &left, const Film &right)
+{
+    return std::tie(left.initialTitle_, left.director_, left.releaseYear_) <
+           std::tie(right.initialTitle_, right.director_, right.releaseYear_);
+}
+
+bool operator!=(const Film &left, const Film &right)
+{
+    return !(left == right);
+}
+
+bool operator>(const Film &left, const Film &right)
+{
+    return right < left;
+}
+
+bool operator<=(const Film &left, const Film &right)
+{
+    return !(right < left);
+}
+
+bool operator>=(const Film &left, const Film &right)
+{
+    return !(left < right);
 }

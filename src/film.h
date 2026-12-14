@@ -1,4 +1,6 @@
+
 #pragma once
+
 #include <string>
 #include "tag_list.h"
 
@@ -39,6 +41,10 @@ public:
     void addActor(std::string actor);
     const TagList &getActors() const noexcept;
 
+    // Оператори порівняння
+    friend bool operator==(const Film &left, const Film &right);
+    friend bool operator<(const Film &left, const Film &right);
+
 private:
     std::string title_;
     std::string director_;
@@ -51,3 +57,8 @@ private:
 
     bool checkInvariant() const;
 };
+
+bool operator!=(const Film &left, const Film &right);
+bool operator>(const Film &left, const Film &right);
+bool operator<=(const Film &left, const Film &right);
+bool operator>=(const Film &left, const Film &right);
