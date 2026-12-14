@@ -19,6 +19,9 @@ endif()
 add_executable(FilmLibrary
     src/main.cpp
     src/film.cpp
+    src/LibraryItem.cpp
+    src/DocumentarySeries.cpp
+    src/Library.cpp
     src/viewer.cpp
     src/tag_list.cpp
     src/Money.cpp
@@ -29,6 +32,9 @@ target_include_directories(FilmLibrary PRIVATE src)
 add_executable(LifetimeDemo
     lifetime_demo.cpp
     src/film.cpp
+    src/LibraryItem.cpp
+    src/DocumentarySeries.cpp
+    src/Library.cpp
     src/viewer.cpp
     src/tag_list.cpp
 )
@@ -53,6 +59,9 @@ add_executable(FilmTests
     tests/viewer_test.cpp
     tests/test_operators.cpp
     src/film.cpp
+    src/LibraryItem.cpp
+    src/DocumentarySeries.cpp
+    src/Library.cpp
     src/viewer.cpp
     src/tag_list.cpp
     src/Money.cpp
@@ -62,3 +71,4 @@ target_link_libraries(FilmTests PRIVATE doctest::doctest)
 target_include_directories(FilmTests PRIVATE src)
 
 add_test(NAME FilmTests COMMAND FilmTests)
+

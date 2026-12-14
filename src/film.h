@@ -4,8 +4,9 @@
 #include <string>
 #include <iosfwd>
 #include "tag_list.h"
+#include "LibraryItem.h"
 
-class Film
+class Film : public LibraryItem
 {
 public:
     Film();
@@ -15,7 +16,8 @@ public:
 
     Film(const Film &other);
     Film(Film &&other) noexcept;
-    ~Film();
+    ~Film() override;
+
     Film &operator=(const Film &other);
     Film &operator=(Film &&other);
 
@@ -44,15 +46,16 @@ public:
     void addActor(std::string actor);
     const TagList &getActors() const noexcept;
 
+    using LibraryItem::describe;
+    std::string describe() const override;
+
     friend bool operator==(const Film &left, const Film &right);
     friend bool operator<(const Film &left, const Film &right);
 
 private:
-    std::string title_;
     std::string director_;
     std::string initialTitle_;
     TagList actors_;
-    int releaseYear_ = 1888;
     int durationMinutes_ = 1;
     int totalLicenses_ = 0;
     int availableLicenses_ = 0;
