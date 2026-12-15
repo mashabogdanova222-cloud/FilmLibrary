@@ -113,3 +113,18 @@ TEST_CASE("using повертає перевантаження describe")
     CHECK(!film.describe().empty());
     CHECK(!film.describe(60).empty());
 }
+
+TEST_CASE("Видалення бібліотеки звільняє всі елементи")
+{
+    TestItem::destroyed = false;
+
+    {
+        Library library;
+        library.addItem(std::make_unique<TestItem>());
+
+        CHECK(library.size() == 1);
+        CHECK_FALSE(TestItem::destroyed);
+    }
+
+    CHECK(TestItem::destroyed);
+}
