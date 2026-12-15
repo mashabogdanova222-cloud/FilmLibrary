@@ -12,7 +12,11 @@ option(ENABLE_SANITIZERS "Build with ASan and UBSan" OFF)
 add_compile_options(-Wall -Wextra -Wpedantic)
 
 if(ENABLE_SANITIZERS)
-    add_compile_options(-fsanitize=address,undefined -g)
+    add_compile_options(
+        -fsanitize=address,undefined
+        -fno-omit-frame-pointer
+        -g
+    )
     add_link_options(-fsanitize=address,undefined)
 endif()
 

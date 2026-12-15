@@ -4,12 +4,14 @@
 #include <sstream>
 #include <iomanip>
 #include <utility>
+#include <iostream>
 
 LibraryItem::LibraryItem(int inventoryId, std::string title, int releaseYear)
     : inventoryId_(inventoryId),
       title_(std::move(title)),
       releaseYear_(releaseYear)
 {
+    std::clog << "Конструктор LibraryItem: " << title_ << '\n';
 }
 
 int LibraryItem::getInventoryId() const noexcept
@@ -27,6 +29,11 @@ int LibraryItem::getReleaseYear() const noexcept
     return releaseYear_;
 }
 
+LibraryItem::~LibraryItem()
+{
+    std::clog << "Деструктор LibraryItem: " << title_ << '\n';
+}
+
 void LibraryItem::setTitleValue(const std::string &title)
 {
     title_ = title;
@@ -40,6 +47,7 @@ void LibraryItem::setReleaseYearValue(int year)
 std::string LibraryItem::describe() const
 {
     std::ostringstream result;
+
     result << "ID: " << inventoryId_
            << ", назва: " << title_
            << ", рік: " << releaseYear_;

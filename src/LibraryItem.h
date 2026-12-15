@@ -6,8 +6,7 @@
 class LibraryItem
 {
 public:
-    virtual ~LibraryItem() = default;
-
+    virtual ~LibraryItem();
     int getInventoryId() const noexcept;
     const std::string &getTitle() const noexcept;
     int getReleaseYear() const noexcept;
