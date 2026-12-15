@@ -26,6 +26,7 @@ add_executable(FilmLibrary
     src/LibraryItem.cpp
     src/DocumentarySeries.cpp
     src/Library.cpp
+    src/Loan.cpp
     src/viewer.cpp
     src/tag_list.cpp
     src/Money.cpp
@@ -39,6 +40,7 @@ add_executable(LifetimeDemo
     src/LibraryItem.cpp
     src/DocumentarySeries.cpp
     src/Library.cpp
+    src/Loan.cpp
     src/viewer.cpp
     src/tag_list.cpp
 )
@@ -66,14 +68,15 @@ add_executable(FilmTests
     src/LibraryItem.cpp
     src/DocumentarySeries.cpp
     src/Library.cpp
+    src/Loan.cpp
     src/viewer.cpp
     src/tag_list.cpp
     src/Money.cpp
     tests/test_hierarchy.cpp
+    tests/test_loan.cpp
 )
 
 target_link_libraries(FilmTests PRIVATE doctest::doctest)
 target_include_directories(FilmTests PRIVATE src)
 
 add_test(NAME FilmTests COMMAND FilmTests)
-
