@@ -6,19 +6,22 @@
 class LibraryItem
 {
 public:
-    virtual ~LibraryItem();
+    virtual ~LibraryItem() = default;
     int getInventoryId() const noexcept;
     const std::string &getTitle() const noexcept;
     int getReleaseYear() const noexcept;
 
-    virtual std::string describe() const;
+    // Абстрактний поліморфний інтерфейс
+    virtual std::string describe() const = 0;
+    virtual int loanDays() const = 0;
+    virtual double dailyFine() const = 0;
+    virtual LibraryItem *clone() const = 0;
+
     std::string describe(int width) const;
 
 protected:
-    // Конструктор базового класу
     LibraryItem(int inventoryId, std::string title, int releaseYear);
 
-    // Захищені методи для зміни спільних даних
     void setTitleValue(const std::string &title);
     void setReleaseYearValue(int year);
 

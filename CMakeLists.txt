@@ -74,6 +74,7 @@ add_executable(FilmTests
     src/Money.cpp
     tests/test_hierarchy.cpp
     tests/test_loan.cpp
+    tests/lab07_tests.cpp
 )
 
 target_link_libraries(FilmTests PRIVATE doctest::doctest)

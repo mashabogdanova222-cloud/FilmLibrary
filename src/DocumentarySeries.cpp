@@ -1,7 +1,9 @@
+
 #include "DocumentarySeries.h"
 
 #include <stdexcept>
 #include <utility>
+#include <string>
 
 DocumentarySeries::DocumentarySeries(
     int inventoryId,
@@ -25,5 +27,25 @@ int DocumentarySeries::getEpisodeCount() const noexcept
 
 std::string DocumentarySeries::describe() const
 {
-    return LibraryItem::describe() + ", кількість епізодів: " + std::to_string(episodeCount_);
+    return "Тип: документальний серіал, ID: " +
+           std::to_string(getInventoryId()) +
+           ", назва: " + getTitle() +
+           ", рік: " + std::to_string(getReleaseYear()) +
+           ", кількість епізодів: " +
+           std::to_string(episodeCount_);
+}
+
+int DocumentarySeries::loanDays() const
+{
+    return 30;
+}
+
+double DocumentarySeries::dailyFine() const
+{
+    return 0.75;
+}
+
+DocumentarySeries *DocumentarySeries::clone() const
+{
+    return new DocumentarySeries(*this);
 }

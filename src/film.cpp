@@ -9,6 +9,7 @@
 #include <stdexcept>
 #include <utility>
 #include <tuple>
+#include <string>
 
 namespace
 {
@@ -199,7 +200,31 @@ bool Film::isValid() const
 // Поліморфний опис фільму
 std::string Film::describe() const
 {
-    return LibraryItem::describe() + ", режисер: " + director_ + ", тривалість: " + std::to_string(durationMinutes_) + " хв.";
+    return "Тип: фільм, ID: " +
+           std::to_string(getInventoryId()) +
+           ", назва: " + getTitle() +
+           ", рік: " + std::to_string(getReleaseYear()) +
+           ", режисер: " + director_ +
+           ", тривалість: " +
+           std::to_string(durationMinutes_) + " хв.";
+}
+
+// Термін видачі фільму
+int Film::loanDays() const
+{
+    return 14;
+}
+
+// Штраф за кожен день прострочення
+double Film::dailyFine() const
+{
+    return 1.50;
+}
+
+// Поліморфне клонування
+Film *Film::clone() const
+{
+    return new Film(*this);
 }
 
 // Методи зміни даних
@@ -301,9 +326,11 @@ bool operator==(const Film &left, const Film &right)
     return std::make_tuple(
                left.initialTitle_,
                left.director_,
-               left.getReleaseYear()) == std::make_tuple(right.initialTitle_,
-                                                         right.director_,
-                                                         right.getReleaseYear());
+               left.getReleaseYear()) ==
+           std::make_tuple(
+               right.initialTitle_,
+               right.director_,
+               right.getReleaseYear());
 }
 
 bool operator<(const Film &left, const Film &right)
@@ -311,9 +338,11 @@ bool operator<(const Film &left, const Film &right)
     return std::make_tuple(
                left.initialTitle_,
                left.director_,
-               left.getReleaseYear()) < std::make_tuple(right.initialTitle_,
-                                                        right.director_,
-                                                        right.getReleaseYear());
+               left.getReleaseYear()) <
+           std::make_tuple(
+               right.initialTitle_,
+               right.director_,
+               right.getReleaseYear());
 }
 
 bool operator!=(const Film &left, const Film &right)

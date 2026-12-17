@@ -1,3 +1,4 @@
+
 #include "doctest/doctest.h"
 
 #include "LibraryItem.h"
@@ -13,11 +14,34 @@ class TestItem final : public LibraryItem
 public:
     static bool destroyed;
 
-    TestItem() : LibraryItem(999, "Тестовий елемент", 2020) {}
+    TestItem()
+        : LibraryItem(999, "Тестовий елемент", 2020)
+    {
+    }
 
     ~TestItem() override
     {
         destroyed = true;
+    }
+
+    std::string describe() const override
+    {
+        return "Тестовий елемент";
+    }
+
+    int loanDays() const override
+    {
+        return 7;
+    }
+
+    double dailyFine() const override
+    {
+        return 0.5;
+    }
+
+    TestItem *clone() const override
+    {
+        return new TestItem(*this);
     }
 };
 

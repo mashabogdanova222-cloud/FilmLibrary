@@ -5,7 +5,6 @@
 
 #include <string>
 
-// Тестовий елемент медіатеки
 class LoanTestItem : public LibraryItem
 {
 public:
@@ -17,6 +16,21 @@ public:
     std::string describe() const override
     {
         return "Тестовий фільм";
+    }
+
+    int loanDays() const override
+    {
+        return 14;
+    }
+
+    double dailyFine() const override
+    {
+        return 1.0;
+    }
+
+    LoanTestItem *clone() const override
+    {
+        return new LoanTestItem(*this);
     }
 };
 

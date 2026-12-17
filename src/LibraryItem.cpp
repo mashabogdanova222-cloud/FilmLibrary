@@ -1,4 +1,3 @@
-
 #include "LibraryItem.h"
 
 #include <sstream>
@@ -29,11 +28,6 @@ int LibraryItem::getReleaseYear() const noexcept
     return releaseYear_;
 }
 
-LibraryItem::~LibraryItem()
-{
-    std::clog << "Деструктор LibraryItem: " << title_ << '\n';
-}
-
 void LibraryItem::setTitleValue(const std::string &title)
 {
     title_ = title;
@@ -42,17 +36,6 @@ void LibraryItem::setTitleValue(const std::string &title)
 void LibraryItem::setReleaseYearValue(int year)
 {
     releaseYear_ = year;
-}
-
-std::string LibraryItem::describe() const
-{
-    std::ostringstream result;
-
-    result << "ID: " << inventoryId_
-           << ", назва: " << title_
-           << ", рік: " << releaseYear_;
-
-    return result.str();
 }
 
 std::string LibraryItem::describe(int width) const

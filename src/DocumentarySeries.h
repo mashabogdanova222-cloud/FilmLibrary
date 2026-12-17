@@ -1,3 +1,4 @@
+
 #pragma once
 
 #include "LibraryItem.h"
@@ -11,6 +12,10 @@ public:
     int getEpisodeCount() const noexcept;
 
     std::string describe() const override;
+
+    int loanDays() const override;
+    double dailyFine() const override;
+    DocumentarySeries *clone() const override;
 
 private:
     int episodeCount_;

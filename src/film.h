@@ -49,6 +49,11 @@ public:
     using LibraryItem::describe;
     std::string describe() const override;
 
+    // Поліморфний інтерфейс лабораторної роботи 7
+    int loanDays() const override;
+    double dailyFine() const override;
+    Film *clone() const override;
+
     friend bool operator==(const Film &left, const Film &right);
     friend bool operator<(const Film &left, const Film &right);
 
