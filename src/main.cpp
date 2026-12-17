@@ -11,6 +11,10 @@
 #include "Library.h"
 #include "DocumentarySeries.h"
 
+#include "Catalog.h"
+#include "Algorithms.h"
+#include <string>
+
 void printMoney(const char *label, const Money &money)
 {
     std::cout << label
@@ -216,6 +220,96 @@ int main()
     Money product = firstAmount;
     product *= 3;
     printMoney("a *= 3: ", product);
+
+    // LAB 8: Templates
+    std::cout << "\n===== LAB 8: TEMPLATES =====\n";
+
+    // Catalog<int>
+    Catalog<int> numbers;
+    numbers.add(5);
+    numbers.add(1);
+    numbers.add(4);
+
+    std::cout << "\nNumbers:\n";
+    printAll(numbers);
+
+    std::cout << "Numbers count: " << numbers.size() << '\n';
+    std::cout << "Numbers capacity: " << numbers.capacity() << '\n';
+
+    // Сортування власного контейнера
+    std::sort(numbers.begin(), numbers.end());
+
+    std::cout << "Sorted numbers:\n";
+    printAll(numbers);
+
+    // findIf
+    auto found = findIf(numbers, [](int value)
+                        { return value > 2; });
+
+    if (found != numbers.end())
+    {
+        std::cout << "First number greater than 2: " << *found << '\n';
+    }
+
+    // countIf
+    std::cout << "Numbers greater than 2: "
+              << countIf(numbers, [](int value)
+                         { return value > 2; })
+              << '\n';
+
+    // reduce
+    int sumOfNumbers = reduce(numbers, 0, [](int sum, int value)
+                              { return sum + value; });
+
+    std::cout << "Sum of numbers: " << sumOfNumbers << '\n';
+
+    // Catalog<std::string>
+    Catalog<std::string> words;
+    words.add("Templates");
+    words.add("C++");
+    words.add("Programming");
+
+    std::cout << "\nStrings:\n";
+    printAll(words);
+
+    // Catalog<Film>
+    Catalog<Film> filmCatalog;
+
+    filmCatalog.add(Film("Interstellar", "Christopher Nolan", 2014, 169));
+    filmCatalog.add(Film("Inception", "Christopher Nolan", 2010, 148));
+
+    std::cout << "\nFilms:\n";
+    printAll(filmCatalog);
+
+    // Перетворення Film у std::string
+    auto filmTitles = transformTo(filmCatalog, [](const Film &film)
+                                  { return film.getTitle(); });
+
+    std::cout << "\nFilm titles:\n";
+    printAll(filmTitles);
+
+    // Пошук фільму за роком
+    auto recentFilm = findIf(filmCatalog, [](const Film &film)
+                             { return film.getReleaseYear() >= 2010; });
+
+    if (recentFilm != filmCatalog.end())
+    {
+        std::cout << "Film released since 2010: "
+                  << recentFilm->getTitle() << '\n';
+    }
+
+    // Демонстрація зростання місткості
+    Catalog<int> capacityDemo;
+
+    std::cout << "\nCapacity growth:\n";
+
+    for (int i = 1; i <= 9; ++i)
+    {
+        capacityDemo.add(i);
+        std::cout << "Size: " << capacityDemo.size()
+                  << ", Capacity: " << capacityDemo.capacity()
+                  << '\n';
+    }
 
     return 0;
 }
